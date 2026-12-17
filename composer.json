@@ -17,7 +17,7 @@
         "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
         "open-dxp/admin-bundle": "^1.0",
         "open-dxp/opendxp": "^1.1",
-        "webonyx/graphql-php": "^15.2.3"
+        "webonyx/graphql-php": "^15.53.3"
     },
     "require-dev": {
         "friendsofphp/php-cs-fixer": "^3.64",

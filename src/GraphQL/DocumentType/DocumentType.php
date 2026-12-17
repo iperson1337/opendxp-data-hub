@@ -26,7 +26,7 @@ class DocumentType extends UnionType
 {
     use ServiceTrait;
 
-    protected $types;
+    protected array $types;
 
     /**
      * @var EmailType

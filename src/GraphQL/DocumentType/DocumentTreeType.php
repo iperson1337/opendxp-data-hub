@@ -29,7 +29,7 @@ class DocumentTreeType extends UnionType
 {
     use ServiceTrait;
 
-    private $types;
+    private array $typesByName = [];
 
     private $customTypes = [];
 
@@ -58,8 +58,8 @@ class DocumentTreeType extends UnionType
             'document_snippet',
         ];
         foreach ($supportedTypes as $supportedType) {
-            $this->types[$supportedType] = $this->getGraphQlService()->getDocumentTypeDefinition($supportedType);
-            $types[] = $this->types[$supportedType];
+            $this->typesByName[$supportedType] = $this->getGraphQlService()->getDocumentTypeDefinition($supportedType);
+            $types[] = $this->typesByName[$supportedType];
         }
 
         $document = $this->getGraphQlService()->getDocumentTypeDefinition('document');
@@ -85,22 +85,22 @@ class DocumentTreeType extends UnionType
         $element = Document::getById($element['id']);
 
         if ($element instanceof Document\Folder) {
-            return $this->types['_document_folder'];
+            return $this->typesByName['_document_folder'];
         }
         if ($element instanceof Document\Page) {
-            return $this->types['document_page'];
+            return $this->typesByName['document_page'];
         }
         if ($element instanceof Document\Link) {
-            return $this->types['document_link'];
+            return $this->typesByName['document_link'];
         }
         if ($element instanceof Document\Email) {
-            return $this->types['document_email'];
+            return $this->typesByName['document_email'];
         }
         if ($element instanceof Document\Hardlink) {
-            return $this->types['document_hardlink'];
+            return $this->typesByName['document_hardlink'];
         }
         if ($element instanceof Document\Snippet) {
-            return $this->types['document_snippet'];
+            return $this->typesByName['document_snippet'];
         }
 
         if (count($this->customTypes)) {

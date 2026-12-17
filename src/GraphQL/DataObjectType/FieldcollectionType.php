@@ -26,7 +26,7 @@ class FieldcollectionType extends UnionType
 {
     use ServiceTrait;
 
-    protected $types;
+    protected array $types;
 
     /**
      * @param array $config
